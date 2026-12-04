@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+__pycache__/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Archives
+*.tar.gz
+
+# Build files
+dist/
+build/
+.next/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Python cache
+*.pyc
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Local environments
+.venv/
+venv/
+node_modules/
+
+# User uploaded data
+uploads/
+backend/uploads/
+
+gitignore.txt
+
+/frontend/backend/
+/frontend/frontend/
+/e.yml

@@ -1,0 +1,341 @@
+{
+ "app": "DataVision",
+ "nav": {
+  "dashboard": "Dashboard",
+  "projects": "My Projects",
+  "upload": "Upload Data",
+  "try": "Try it",
+  "login": "Log in",
+  "pricing": "Pricing",
+  "reports": "Reports",
+  "shared": "Shared Dashboards",
+  "settings": "Settings"
+ },
+ "hero": {
+  "title": "Turn your spreadsheet into a dashboard",
+  "sub": "Upload an Excel or CSV file. We check every row and build the dashboard for you."
+ },
+ "upload": {
+  "loading": "Analyzing your file…",
+  "offline": "Can't reach the server. Start the backend and try again.",
+  "tooLarge": "This file is too large.",
+  "unsupported": "Only .xlsx and .csv files are supported.",
+  "error": "This file could not be read. Check that it is a valid .xlsx or .csv.",
+  "empty": "No data rows were found in this sheet.",
+  "cta": "Upload Excel or CSV",
+  "hint": "Supported: .xlsx, .csv"
+ },
+ "language": "Language",
+ "dash": {
+  "rows": "Rows",
+  "by": "by",
+  "share": "Share by",
+  "distribution": "Distribution of",
+  "insights": "Insights",
+  "themes": "Dashboard style",
+  "newFile": "Upload another file",
+  "sheet": "Sheet",
+  "preview": "Preview: {{shown}} of {{total}} rows (display only)",
+  "topOf": "Top {{shown}} of {{total}} groups",
+  "excluded": "{{n}} rows have no value here and are not in this chart",
+  "overview": "Overview",
+  "dashboards": "Dashboards",
+  "columnsSummary": "All columns",
+  "clickHint": "Click a bar or slice to filter the whole dashboard."
+ },
+ "themes": {
+  "lagoon": "Lagoon",
+  "midnight": "Midnight Pro",
+  "business": "Clean Business",
+  "purple": "Purple Vision",
+  "emerald": "Emerald Analytics",
+  "sunset": "Sunset Creative",
+  "ocean": "Ocean Dark"
+ },
+ "landing": {
+  "home": "Home",
+  "features": "Features",
+  "how": "How it works",
+  "start": "Get started",
+  "startFree": "Start free now",
+  "learn": "Learn more",
+  "title1": "Turn your data",
+  "title2": "into powerful insights",
+  "sub": "Upload your Excel or CSV file, get a full dashboard, and pick the look you like.",
+  "tagline": "Upload · Analyze · Visualize · Share",
+  "accuracy": "Data accuracy",
+  "f1t": "Excel and CSV files",
+  "f1d": "Upload a file and we read every row.",
+  "f2t": "Smart analysis",
+  "f2d": "Column types, totals, and missing values are found for you.",
+  "f3t": "Custom dashboards",
+  "f3d": "Pick from ready-made styles and see the change right away.",
+  "f4t": "Secure and reliable",
+  "f4d": "Your files stay private to your account.",
+  "featuresTitle": "Powerful features",
+  "howTitle": "How it works",
+  "s1": "Upload",
+  "s1d": "Choose an .xlsx or .csv file.",
+  "s2": "Analyze",
+  "s2d": "We check the data and build the charts.",
+  "s3": "Choose a style",
+  "s3d": "Pick a look, then export and share.",
+  "login": "Log in"
+ },
+ "agg": {
+  "sum": "Total",
+  "count": "Count",
+  "mean": "Average",
+  "median": "Median",
+  "min": "Lowest",
+  "max": "Highest",
+  "std": "Std. deviation",
+  "outliers": "Outliers",
+  "unique": "Distinct values",
+  "missing": "Missing",
+  "earliest": "Earliest",
+  "latest": "Latest",
+  "span": "Span (days)"
+ },
+ "quality": {
+  "title": "Data quality",
+  "source": "Rows in file",
+  "valid": "Rows used",
+  "rejected": "Rows rejected",
+  "duplicates": "Duplicate rows",
+  "missing": "Missing cells",
+  "line": "Line {{n}}",
+  "more": "and {{n}} more rejected rows",
+  "reason": {
+   "empty_row": "empty row",
+   "too_many_fields": "more values than columns"
+  },
+  "score": "Data quality score",
+  "noMissing": "No missing values",
+  "someMissing": "{{n}} cells have no value",
+  "noDups": "No duplicate rows",
+  "someDups": "{{n}} duplicate rows",
+  "allValid": "Every row was readable",
+  "someRejected": "{{n}} rows could not be used",
+  "formula": "Average of three shares: cells that have a value, rows that are not duplicates, and rows that could be read."
+ },
+ "insight": {
+  "duplicates": "{{n}} duplicate rows.",
+  "duplicates_none": "No duplicate rows.",
+  "missing": "{{n}} missing cells.",
+  "missing_none": "No missing cells.",
+  "correlation": "{{a}} and {{b}} move together (correlation {{r}})."
+ },
+ "type": {
+  "numeric": "Numbers",
+  "categorical": "Categories",
+  "date": "Date",
+  "datetime": "Date and time",
+  "boolean": "Yes / No",
+  "text": "Text",
+  "identifier": "Identifier",
+  "empty": "Empty"
+ },
+ "auth": {
+  "login": "Log in",
+  "register": "Create account",
+  "email": "Email",
+  "password": "Password",
+  "passwordHint": "At least 8 characters.",
+  "noAccount": "No account yet?",
+  "haveAccount": "Already have an account?",
+  "logout": "Log out"
+ },
+ "errors": {
+  "offline": "Can't reach the server. Start the backend and try again.",
+  "invalid": "Wrong email or password.",
+  "exists": "This email is already registered.",
+  "validation": "Please check the email and password (8 characters or more).",
+  "generic": "Something went wrong. Please try again.",
+  "tooMany": "Too many attempts. Please wait a few minutes and try again.",
+  "plan": {
+   "generic": "This is not included in your plan. See Pricing.",
+   "projects": "You reached the project limit of your plan. See Pricing.",
+   "datasets": "You reached the file limit of your plan. See Pricing.",
+   "upload_size": "This file is larger than your plan allows. See Pricing.",
+   "export": "Excel export and reports are not in your plan. See Pricing.",
+   "share": "Share links are not in your plan. See Pricing.",
+   "custom_colors": "Custom colors are not in your plan. See Pricing.",
+   "all_themes": "This dashboard style is not in your plan. See Pricing."
+  }
+ },
+ "projects": {
+  "title": "Projects",
+  "name": "New project name",
+  "create": "Create",
+  "empty": "No projects yet. Create your first one.",
+  "loading": "Loading…",
+  "delete": "Delete",
+  "confirm": "Delete “{{name}}” and all its files?",
+  "back": "Projects",
+  "files": "Files",
+  "noFiles": "No files yet. Upload one above.",
+  "rows": "{{n}} rows"
+ },
+ "custom": {
+  "colors": "Colors",
+  "primary": "Main color",
+  "accent": "Accent color",
+  "reset": "Reset colors",
+  "hide": "Hide",
+  "show": "Show",
+  "hidden": "Hidden widgets",
+  "chartType": "Chart type",
+  "type": {
+   "bar": "Bars",
+   "line": "Line",
+   "area": "Area",
+   "donut": "Donut"
+  }
+ },
+ "export": {
+  "excel": "Export Excel",
+  "pdf": "Export PDF",
+  "gone": "The original file is no longer available.",
+  "report": "Report"
+ },
+ "share": {
+  "title": "Share",
+  "note": "Anyone with the link can view this dashboard (read-only), including the 10-row preview. The original file is never shared.",
+  "expiry": "Link expiry",
+  "never": "No expiry",
+  "days": "{{n}} days",
+  "create": "Create link",
+  "copy": "Copy",
+  "copied": "Copied",
+  "revoke": "Revoke",
+  "until": "until {{d}}",
+  "noExpiry": "no expiry",
+  "invalid": "This link is not valid or has expired.",
+  "readOnly": "Read-only shared dashboard"
+ },
+ "filters": {
+  "title": "Filters",
+  "add": "Add a filter…",
+  "remove": "Remove",
+  "apply": "Apply",
+  "clear": "Clear all",
+  "min": "Min",
+  "max": "Max",
+  "from": "From",
+  "to": "To",
+  "showing": "Showing {{shown}} of {{total}} rows",
+  "none": "No rows match these filters.",
+  "note": "Rows with no value in a filtered column are left out. The quality report always describes the whole file."
+ },
+ "cols": {
+  "name": "Column",
+  "type": "Type",
+  "count": "Filled",
+  "missing": "Missing",
+  "missing_pct": "Missing %",
+  "unique": "Distinct",
+  "mean": "Average",
+  "min": "Lowest",
+  "max": "Highest"
+ },
+ "save": {
+  "toAccount": "Save to my projects",
+  "needAccount": "Create a free account to save"
+ },
+ "clean": {
+  "title": "Data cleaning",
+  "active": "applied",
+  "note": "Cleaning is optional. It never changes your original file, and you can restore the original at any time.",
+  "rows": "Rows: {{before}} → {{after}}",
+  "trim": "Remove extra spaces around text",
+  "dups": "Remove duplicate rows ({{n}} found)",
+  "missing": "Missing values",
+  "leave": "Leave as is",
+  "unknown": "Unknown",
+  "outliers": "Remove unusually high or low values",
+  "preview": "Preview: {{before}} rows → {{after}} rows",
+  "previewBtn": "Preview changes",
+  "apply": "Apply cleaning",
+  "restore": "Restore original",
+  "fill": {
+   "mean": "Fill with the average",
+   "median": "Fill with the median",
+   "zero": "Fill with zero",
+   "mode": "Fill with the most common value",
+   "unknown": "Fill with “Unknown”",
+   "drop": "Remove these rows"
+  },
+  "op": {
+   "trim": "Trimmed spaces",
+   "remove_duplicates": "Removed duplicate rows",
+   "fill_missing": "Filled missing values",
+   "drop_missing_rows": "Removed rows with missing values",
+   "remove_outliers": "Removed outliers",
+   "text_case": "Changed text case"
+  }
+ },
+ "pricing": {
+  "title": "Simple plans",
+  "sub": "Start free. Limits and features are enforced by the server, not just the page.",
+  "unlimited": "Unlimited",
+  "current": "Your plan",
+  "manual": "Payments are not open yet. Paid plans are switched on manually for now.",
+  "yourPlan": "Plan: {{plan}}",
+  "usage": "Projects: {{used}} of {{max}}",
+  "projects": "{{n}} projects",
+  "files": "{{n}} files",
+  "upload": "Up to {{n}} MB per file",
+  "themes": "{{n}} dashboard styles",
+  "plan": {
+   "free": "Free",
+   "pro": "Pro",
+   "business": "Business",
+   "enterprise": "Enterprise"
+  },
+  "feature": {
+   "export": "Excel export and data report",
+   "custom_colors": "Custom colors",
+   "share": "Share links"
+  }
+ },
+ "upgrade": {
+  "title": "Upgrade to Pro",
+  "text": "Unlock more features and higher limits.",
+  "cta": "See plans"
+ },
+ "home": {
+  "hello": "Hello, {{name}}",
+  "sub": "Here is your data overview.",
+  "projects": "Projects",
+  "files": "Files",
+  "plan": "Plan",
+  "recent": "Recent files",
+  "empty": "No files yet. Upload your first file.",
+  "open": "Open"
+ },
+ "uploadPage": {
+  "sub": "Choose where to save the new dashboard, then pick your file.",
+  "project": "Project",
+  "newProject": "+ New project"
+ },
+ "reportsPage": {
+  "sub": "Download a report or the Excel export for any of your files."
+ },
+ "shared": {
+  "sub": "Dashboards you shared by link. Revoke a link to stop access. To get a new link, open the dashboard and create one.",
+  "empty": "You have no active shared links.",
+  "expired": "expired"
+ },
+ "settings": {
+  "session": "Session"
+ },
+ "explorer": {
+  "title": "Explore your data",
+  "search": "Search all columns…",
+  "none": "No rows match.",
+  "range": "{{from}}–{{to}} of {{total}} rows",
+  "prev": "Previous",
+  "next": "Next"
+ }
+}

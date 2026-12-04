@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منشئ الداشبورد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<style>
+:root{--beige:#F6F0E6;--soft:#FBF7F0;--border:#E6DAC4;--tan:#C9B28A;--brown:#8A6A3B;--ink:#3B3226;--muted:#6B5F4D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--beige);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;font-size:15px}
+#app{max-width:430px;min-height:100vh;margin:0 auto;background:#fff;box-shadow:0 0 30px rgba(59,50,38,.08)}
+.pad{padding:20px;display:flex;flex-direction:column;gap:16px;min-height:100vh}
+h1{margin:0;font-size:26px}h2{margin:0;font-size:24px}
+p{margin:0}.muted{color:var(--muted)}.center{text-align:center}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bar .title{font-weight:700;font-size:18px}
+.btn{border:0;border-radius:14px;background:var(--brown);color:#fff;font:700 16px Cairo,Tahoma,sans-serif;min-height:52px;padding:0 24px;cursor:pointer;width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{width:auto;min-height:46px}
+.btn.ghost{background:#fff;color:var(--brown);border:1px solid var(--brown)}
+.chip{border:1px solid var(--border);background:#fff;color:var(--brown);border-radius:12px;min-height:44px;padding:0 14px;font:600 14px Cairo,Tahoma,sans-serif;cursor:pointer}
+.link{background:none;border:0;color:var(--brown);font:700 15px Cairo,Tahoma,sans-serif;cursor:pointer;min-height:44px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+input[type=email],input[type=password]{border:1px solid var(--border);background:var(--soft);border-radius:12px;min-height:52px;padding:0 14px;font:15px Cairo,Tahoma,sans-serif;color:var(--ink);text-align:right}
+input:focus{outline:2px solid var(--brown);outline-offset:0}
+.err{color:#B3261E;font-size:14px;min-height:0}
+.logo{width:72px;height:72px;border-radius:22px;background:var(--beige);display:flex;align-items:center;justify-content:center;margin:24px auto 0}
+.steps{display:flex;flex-direction:column;gap:8px}.steps small{color:var(--muted);font-size:13px}
+.steps div{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--border)}.steps i.on{background:var(--brown)}
+.drop{border:2px dashed var(--tan);background:var(--beige);border-radius:20px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.drop.over{background:#EFE5D3}
+.circle{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.card{border:1px solid var(--border);border-radius:16px;padding:16px;background:#fff}
+.card.sel{border:2px solid var(--brown);background:var(--soft)}
+.row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--beige);display:flex;align-items:center;justify-content:center;flex:none}
+.thumb{width:96px;height:72px;border-radius:10px;background:var(--beige);display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:10px;flex:none}
+.thumb i{width:12px;border-radius:3px}
+.tpl{cursor:pointer;text-align:right;width:100%;font-family:inherit;color:inherit}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--beige);border-radius:16px;padding:14px}
+.kpi small{color:var(--muted);font-size:12px;display:block}.kpi b{font-size:22px}
+.ctitle{font-weight:700;margin-bottom:12px}
+svg text{font-family:Cairo,Tahoma,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.spacer{flex:1}
+ select{border:1px solid var(--border);background:var(--soft);border-radius:12px;min-height:48px;padding:0 10px;font:15px Cairo,Tahoma,sans-serif;color:var(--ink)}
+@media print{body{background:#fff}#app{box-shadow:none;max-width:none}.noprint{display:none!important}.pad{min-height:0}.card{break-inside:avoid}}
+.nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const MSG={400:'الملف مش مدعوم أو مش قادرين نقراه',401:'الإيميل أو كلمة المرور غلط',404:'مش موجود',409:'الإيميل ده مسجل قبل كده',413:'الملف كبير أوي',429:'محاولات غلط كتير، جرّب تاني بعد ٥ دقايق',422:'اتأكد من الإيميل، وإن كلمة المرور ٨ حروف على الأقل'};
+const TPL=[
+ {id:'executive',name:'ملخص تنفيذي',desc:'أرقام رئيسية واتجاه عام',bars:[20,34,26,40]},
+ {id:'sales',name:'مبيعات',desc:'إجماليات واتجاه وتوزيع حسب الفئة',bars:[36,22,40]},
+ {id:'minimal',name:'مبسّط',desc:'رقم رئيسي ورسم واحد',bars:[30,42]}];
+const PAL=['#8A6A3B','#C9B28A','#5E4725','#E6DAC4','#B08D57','#3B3226'];
+const S={view:'login',mode:'login',error:'',busy:false,dataset:null,tpl:'executive',dash:null,back:'upload',items:null,opts:{metric:'',category:'',date:''}};
+let token=localStorage.getItem('token');
+if(token)S.view='upload';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tplName=id=>(TPL.find(t=>t.id===id)||TPL[0]).name;
+function fmt(v){const a=Math.abs(v);if(a>=1e9)return(v/1e9).toFixed(1)+'B';if(a>=1e6)return(v/1e6).toFixed(1)+'M';if(a>=1e3)return(v/1e3).toFixed(1)+'K';return Number.isInteger(v)?String(v):v.toFixed(1)}
+const short=s=>{s=String(s);return s.length>7?s.slice(0,6)+'…':s};
+
+async function api(path,opts={}){
+  const headers=Object.assign({},opts.headers||{});
+  if(token)headers['Authorization']='Bearer '+token;
+  let r;
+  try{r=await fetch(path,Object.assign({},opts,{headers}))}catch(e){throw new Error('مفيش اتصال بالسيرفر، جرّب تاني')}
+  if(!r.ok){
+    if(r.status===401&&token){logout();throw new Error('انتهت الجلسة، سجّل دخولك تاني')}
+    throw new Error(MSG[r.status]||'حصل خطأ، جرّب تاني');
+  }
+  return r.status===204?null:r.json();
+}
+function logout(){token=null;localStorage.removeItem('token');Object.assign(S,{view:'login',dataset:null,dash:null,items:null,error:''});render()}
+function go(v){S.view=v;S.error='';S.busy=false;render()}
+
+const CHART_ICON='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8A6A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+const steps=n=>`<div class="steps"><small>الخطوة ${['','١','٢','٣'][n]} من ٣</small><div>${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div></div>`;
+
+const VIEWS={
+login(){
+  const reg=S.mode==='register';
+  return{html:`<div class="pad"><div class="logo">${CHART_ICON}</div>
+   <h1 class="center">${reg?'إنشاء حساب':'أهلاً بيك'}</h1><p class="muted center">سجّل دخولك وابدأ اعمل الداشبورد بتاعك.</p>
+   <label>البريد الإلكتروني<input id="email" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
+   <label>كلمة المرور<input id="pw" type="password" dir="ltr" autocomplete="${reg?'new-password':'current-password'}"></label>
+   <div id="err" class="err"></div>
+   <button id="go" class="btn">${reg?'إنشاء الحساب':'تسجيل الدخول'}</button>
+   <button id="toggle" class="link">${reg?'عندي حساب؟ سجّل دخول':'ماعندكش حساب؟ سجّل دلوقتي'}</button></div>`,
+  bind(){
+    const submit=async()=>{
+      const email=$('#email').value.trim(),pw=$('#pw').value,err=$('#err'),btn=$('#go');
+      if(!email.includes('@')||pw.length<8){err.textContent='اتأكد من الإيميل، وإن كلمة المرور ٨ حروف على الأقل';return}
+      err.textContent='';btn.disabled=true;
+      try{
+        const d=await api('/auth/'+(reg?'register':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});
+        token=d.access_token;localStorage.setItem('token',token);go('upload');
+      }catch(e){err.textContent=e.message;btn.disabled=false}
+    };
+    $('#go').onclick=submit;
+    $('#pw').onkeydown=e=>{if(e.key==='Enter')submit()};
+    $('#toggle').onclick=()=>{S.mode=reg?'login':'register';render()};
+  }};
+},
+upload(){
+  const d=S.dataset;
+  return{html:`<div class="pad">
+   <div class="bar"><span class="title">منشئ الداشبورد</span><span><button id="hist" class="chip">داشبوردات سابقة</button> <button id="out" class="chip">خروج</button></span></div>
+   ${steps(1)}
+   <div><h2>ارفع الشيت بتاعك</h2><p class="muted">ملف Excel أو CSV، وإحنا نطلعلك الداشبورد.</p></div>
+   <div class="drop" id="drop"><div class="circle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8A6A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></div>
+    <b>اسحب الملف هنا أو اختاره</b><span class="s">CSV · XLSX · حتى ٢٠ ميجا</span>
+    <button id="pick" class="btn sm" ${S.busy?'disabled':''}>${S.busy?'جاري الرفع…':'اختر ملف'}</button>
+    <input id="file" type="file" accept=".csv,.xlsx,.xls" hidden></div>
+   ${d?`<div class="card row"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></svg></div>
+     <div class="grow"><div class="nm">${esc(d.filename)}</div><div class="s">${d.rows} صف · ${d.columns.length} عمود</div></div></div>`:''}
+   <div class="err">${esc(S.error)}</div><div class="spacer"></div>
+   <button id="next" class="btn" ${d&&!S.busy?'':'disabled'}>التالي</button></div>`,
+  bind(){
+    const up=async f=>{
+      if(!f)return;S.busy=true;S.error='';S.dataset=null;S.opts={metric:'',category:'',date:''};render();
+      try{const fd=new FormData();fd.append('file',f);S.dataset=await api('/datasets',{method:'POST',body:fd})}
+      catch(e){S.error=e.message}
+      S.busy=false;if(S.view==='upload')render();
+    };
+    $('#pick').onclick=()=>$('#file').click();
+    $('#file').onchange=e=>up(e.target.files[0]);
+    const dz=$('#drop');
+    dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};
+    dz.ondragleave=()=>dz.classList.remove('over');
+    dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');up(e.dataTransfer.files[0])};
+    $('#next').onclick=()=>go('template');
+    $('#hist').onclick=openHistory;$('#out').onclick=logout;
+  }};
+},
+template(){
+  const cols=S.dataset.columns,ofKind=k=>cols.filter(c=>c.kind===k);
+  const sel=(key,label,kind)=>{const L=ofKind(kind);if(!L.length)return '';return `<label>${label}<select data-opt="${key}"><option value="">تلقائي</option>${L.map(c=>`<option value="${esc(c.name)}" ${S.opts[key]===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`};
+  const custom=[sel('metric','العمود الرقمي (القيمة)','number'),sel('category','عمود التصنيف','category'),sel('date','عمود التاريخ','date')].join('');
+  return{html:`<div class="pad"><div class="bar"><button id="back" class="chip">رجوع</button></div>${steps(2)}
+   <div><h2>اختار شكل الداشبورد</h2><p class="muted">تقدر تغيّره بعدين.</p></div>
+   ${TPL.map(t=>`<button class="card row tpl ${S.tpl===t.id?'sel':''}" data-id="${t.id}">
+     <div class="thumb">${t.bars.map((h,i)=>`<i style="height:${h}px;background:${i%2?'#C9B28A':'#8A6A3B'}"></i>`).join('')}</div>
+     <div class="grow"><b>${t.name}</b><div class="s">${t.desc}</div></div></button>`).join('')}
+   ${custom?`<div class="card" style="display:flex;flex-direction:column;gap:12px"><b>تخصيص (اختياري)</b><span class="s">سيب "تلقائي" وإحنا نختار الأنسب.</span>${custom}</div>`:''}
+   <div class="err">${esc(S.error)}</div><div class="spacer"></div>
+   <button id="create" class="btn" ${S.busy?'disabled':''}>${S.busy?'جاري الإنشاء…':'أنشئ الداشبورد'}</button></div>`,
+  bind(){
+    $('#back').onclick=()=>go('upload');
+    document.querySelectorAll('select[data-opt]').forEach(x=>x.onchange=()=>{S.opts[x.dataset.opt]=x.value});
+    document.querySelectorAll('.tpl').forEach(b=>b.onclick=()=>{S.tpl=b.dataset.id;render()});
+    $('#create').onclick=async()=>{
+      S.busy=true;S.error='';render();
+      try{S.dash=await api('/dashboards',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dataset_id:S.dataset.id,template:S.tpl,options:Object.fromEntries(Object.entries(S.opts).filter(([,v])=>v))})});S.back='upload';S.busy=false;go('dashboard')}
+      catch(e){S.error=e.message;S.busy=false;render()}
+    };
+  }};
+},
+dashboard(){
+  const ws=S.dash.widgets||[],kpis=ws.filter(w=>w.type==='kpi'),charts=ws.filter(w=>w.type!=='kpi');
+  return{html:`<div class="pad"><div class="bar"><button id="back" class="chip noprint">رجوع</button><span class="title">داشبورد ${tplName(S.dash.template)}</span><button id="print" class="chip noprint">PDF</button></div>
+   ${ws.length?'':'<p class="muted center" style="margin-top:40px">مفيش بيانات كفاية لعمل رسوم. اتأكد إن الشيت فيه أعمدة أرقام.</p>'}
+   ${kpis.length?`<div class="kpis">${kpis.map(k=>`<div class="kpi"><small>${esc(k.title)}</small><b>${fmt(k.value)}</b></div>`).join('')}</div>`:''}
+   ${charts.map(c=>`<div class="card"><div class="ctitle">${esc(c.title)}</div>${chart(c)}</div>`).join('')}</div>`,
+  bind(){$('#back').onclick=()=>go(S.back);$('#print').onclick=()=>window.print()}};
+},
+history(){
+  const it=S.items;
+  let body;
+  if(S.error&&!it)body=`<div class="err">${esc(S.error)}</div><button id="retry" class="link">جرّب تاني</button>`;
+  else if(!it)body='<p class="muted center" style="margin-top:40px">جاري التحميل…</p>';
+  else if(!it.length)body='<p class="muted center" style="margin-top:40px">لسه معملتش أي داشبورد.</p>';
+  else body=it.map(d=>`<div class="card row"><button class="row grow open" data-id="${d.id}" style="background:none;border:0;padding:0;text-align:right;cursor:pointer;font-family:inherit;color:inherit">
+      <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A3B" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></div>
+      <div class="grow"><div class="nm">داشبورد ${tplName(d.template)}</div><div class="s">${when(d.created_at)}</div></div></button>
+      <button class="chip del" data-id="${d.id}">مسح</button></div>`).join('');
+  return{html:`<div class="pad"><div class="bar"><button id="back" class="chip">رجوع</button><span class="title">داشبوردات سابقة</span></div>${body}</div>`,
+  bind(){
+    $('#back').onclick=()=>go('upload');
+    const rt=$('#retry');if(rt)rt.onclick=openHistory;
+    document.querySelectorAll('.open').forEach(b=>b.onclick=async()=>{
+      try{S.dash=await api('/dashboards/'+b.dataset.id);S.back='history';go('dashboard')}catch(e){alert(e.message)}});
+    document.querySelectorAll('.del').forEach(b=>b.onclick=async()=>{
+      if(!confirm('مسح الداشبورد؟ مش هتقدر ترجعه بعد كده.'))return;
+      try{await api('/dashboards/'+b.dataset.id,{method:'DELETE'});S.items=S.items.filter(x=>x.id!==b.dataset.id);render()}catch(e){alert(e.message)}});
+  }};
+}};
+
+function when(iso){const d=new Date(iso+'Z');if(isNaN(d))return '';const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}  ${p(d.getHours())}:${p(d.getMinutes())}`}
+async function openHistory(){
+  S.items=null;S.error='';S.view='history';render();
+  try{S.items=await api('/dashboards')}catch(e){S.error=e.message}
+  if(S.view==='history')render();
+}
+
+/* ---------- charts (plain SVG, no libraries) ---------- */
+function chart(w){
+  const v=w.values||[],l=(w.labels||[]).map(String);
+  if(!v.length)return '';
+  return w.type==='line'?line(v,l):w.type==='pie'?pie(v,l):bar(v,l);
+}
+function bar(v,l){
+  const W=320,H=190,B=28,T=18,n=v.length,max=Math.max(...v,1),bw=Math.min(36,W/n*.6),gap=W/n;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="رسم أعمدة">`+v.map((x,i)=>{
+    const h=Math.max(0,x)/max*(H-B-T),cx=gap*i+gap/2;
+    return `<rect x="${cx-bw/2}" y="${H-B-h}" width="${bw}" height="${h}" rx="5" fill="${i?'#C9B28A':'#8A6A3B'}"/>
+     <text x="${cx}" y="${H-B-h-5}" font-size="9" text-anchor="middle" fill="#6B5F4D">${fmt(x)}</text>
+     <text x="${cx}" y="${H-10}" font-size="10" text-anchor="middle" fill="#6B5F4D">${esc(short(l[i]??''))}</text>`}).join('')+`</svg>`;
+}
+function line(v,l){
+  const W=320,H=170,B=26,T=14,n=v.length,mn=Math.min(0,...v),mx=Math.max(...v,1),rng=(mx-mn)||1;
+  const X=i=>n===1?W/2:i*(W/(n-1)),Y=x=>T+(1-(x-mn)/rng)*(H-B-T);
+  const pts=v.map((x,i)=>`${X(i).toFixed(1)},${Y(x).toFixed(1)}`);
+  const step=Math.max(1,Math.ceil(n/4));
+  const area=n>1?`<path d="M${X(0)},${H-B} L${pts.join(' L')} L${X(n-1)},${H-B}Z" fill="#F6F0E6"/>`:'';
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="رسم خطي">${area}
+   <polyline points="${pts.join(' ')}" fill="none" stroke="#8A6A3B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   ${n===1?`<circle cx="${X(0)}" cy="${Y(v[0])}" r="4" fill="#8A6A3B"/>`:''}
+   ${v.map((x,i)=>i%step?'':`<text x="${Math.min(W-16,Math.max(16,X(i)))}" y="${H-8}" font-size="10" text-anchor="middle" fill="#6B5F4D">${esc(short(l[i]??''))}</text>`).join('')}</svg>`;
+}
+function pie(v,l){
+  const tot=v.reduce((a,b)=>a+Math.max(0,b),0)||1,R=70,C=80;let a0=-Math.PI/2;
+  const arcs=v.map((x,i)=>{
+    const f=Math.max(0,x)/tot,col=PAL[i%PAL.length];
+    if(f>=.999)return `<circle cx="${C}" cy="${C}" r="${R}" fill="${col}"/>`;
+    const a1=a0+f*2*Math.PI,x0=C+R*Math.cos(a0),y0=C+R*Math.sin(a0),x1=C+R*Math.cos(a1),y1=C+R*Math.sin(a1);
+    const p=`<path d="M${C},${C} L${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 ${f>.5?1:0} 1 ${x1.toFixed(1)},${y1.toFixed(1)}Z" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+    a0=a1;return p;
+  }).join('');
+  return `<svg viewBox="0 0 160 160" width="170" style="display:block;margin:0 auto" role="img" aria-label="رسم دائري">${arcs}</svg>
+   <div class="legend">${l.map((t,i)=>`<span><i style="background:${PAL[i%PAL.length]}"></i>${esc(t)}</span>`).join('')}</div>`;
+}
+
+function render(){const v=VIEWS[S.view]();$('#app').innerHTML=v.html;v.bind&&v.bind();window.scrollTo(0,0)}
+render();
+</script>
+</body>
+</html>

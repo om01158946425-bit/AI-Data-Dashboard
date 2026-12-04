@@ -1,0 +1,22 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { --font: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  /* App shell: fixed colors, never changed by dashboard themes */
+  --bg:241 245 249; --surface:255 255 255; --ink:15 23 42; --mute:100 116 139; --line:226 232 240; --primary:31 91 255; --accent:109 59 242; }
+/* Signed-in app area: dark navy look. Dashboard themes below still override these inside .dash only */
+.app-shell { color-scheme: dark; --bg:8 14 44; --surface:16 26 72; --ink:233 239 255; --mute:148 163 205; --line:36 50 108; --primary:47 107 255; --accent:124 77 255; }
+/* Dashboard themes: scoped to the .dash container only */
+.dash[data-theme="ocean"] { --bg:10 18 56; --surface:17 29 82; --ink:236 242 255; --mute:150 166 210; --line:38 54 116; --primary:47 107 255; --accent:34 211 238; }
+.dash[data-theme="lagoon"] { --bg:232 238 240; --surface:248 251 251; --ink:15 36 48; --mute:91 113 124; --line:203 215 220; --primary:11 124 134; --accent:214 51 108; }
+.dash[data-theme="midnight"] { --bg:15 23 42; --surface:30 41 59; --ink:248 250 252; --mute:148 163 184; --line:51 65 85; --primary:37 99 235; --accent:56 189 248; }
+.dash[data-theme="business"] { --bg:255 255 255; --surface:248 250 252; --ink:15 23 42; --mute:100 116 139; --line:226 232 240; --primary:22 163 74; --accent:34 197 94; }
+.dash[data-theme="purple"] { --bg:245 243 255; --surface:255 255 255; --ink:30 27 75; --mute:109 106 150; --line:221 214 254; --primary:109 40 217; --accent:167 139 250; }
+.dash[data-theme="emerald"] { --bg:7 28 24; --surface:16 44 37; --ink:236 253 245; --mute:134 180 163; --line:31 70 59; --primary:5 150 105; --accent:52 211 153; }
+.dash[data-theme="sunset"] { --bg:255 247 237; --surface:255 255 255; --ink:67 20 7; --mute:140 100 80; --line:254 215 170; --primary:234 88 12; --accent:245 158 11; }
+body { @apply bg-bg text-ink font-sans; }
+
+@media print {
+  .no-print { display: none !important; }
+  .app-shell { background: #fff !important; }
+  body { background: #fff; }
+  .dash { -webkit-print-color-adjust: exact; print-color-adjust: exact; border-radius: 0; }
+}
